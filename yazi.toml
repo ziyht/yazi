@@ -21,6 +21,10 @@ prepend_preloaders = [
   { url = "*.typ", run = "preview-typst" },
 ]
 prepend_previewers = [
+  # Markdown 排版预览（依赖 glow），放在最前面以优先于内置的纯文本预览
+  { mime = "text/markdown", run = "md-preview" },
+  { url = "*.md", run = "md-preview" },
+  { url = "*.markdown", run = "md-preview" },
   { mime = "{audio,video,image}/*", run = "mediainfo" },
   { mime = "application/subrip", run = "mediainfo" },
   { mime = "application/postscript", run = "mediainfo" },
